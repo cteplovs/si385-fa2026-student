@@ -13,6 +13,10 @@ dependencies = [
     "pyarrow",
     "statsmodels>=0.15.0",
     "scikit-learn>=1.9.1",
+    # Session 24: the pipeline for tokens, parts of speech and entities. The word vectors come
+    # from data/tweet_word_vectors.parquet instead (scripts/make_tweet_vectors.py).
+    "spacy>=3.8.18",
+    "en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl",
 ]
 
 # marimo ships auto_instantiate = false, which opens a notebook with nothing run.
