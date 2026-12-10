@@ -1,0 +1,28 @@
+[project]
+name = "si385-2026"
+version = "0.1.0"
+description = "SI 385 — Data Exploration — Fall 2026"
+requires-python = ">=3.11"
+dependencies = [
+    "marimo",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    # Parquet. Students read AE 1's data with pd.read_parquet, which needs an engine.
+    "pyarrow",
+    "statsmodels>=0.15.0",
+    "scikit-learn>=1.9.1",
+    # Session 24: the pipeline for tokens, parts of speech and entities. The word vectors come
+    # from data/tweet_word_vectors.parquet instead (scripts/make_tweet_vectors.py).
+    "spacy>=3.8.18",
+    "en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl",
+]
+
+# marimo ships auto_instantiate = false, which opens a notebook with nothing run.
+# These notebooks keep almost all of their teaching text inside mo.md() calls and a
+# marimo .py file stores no outputs, so without this a student opens L01 and sees a
+# wall of source with no prose, no tables and no charts until they find the run
+# button. Reactivity is unaffected either way; this is only about the first paint.
+[tool.marimo.runtime]
+auto_instantiate = true

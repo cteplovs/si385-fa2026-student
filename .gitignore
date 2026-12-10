@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+.venv/
+.marimo.toml
+.DS_Store
+
+# Large data — fetched via scripts/fetch_data.py
+data/*.dat
+.gstack/
+
+# Generated PDFs — regenerate with scripts/make_pdfs.py
+docs/pdf/
+docs/*.pdf
+__marimo__/
+
+# Written by update.py to tell your edits from stale files
+.si385-delivered.json
+
+# Accommodation letters. Protected student records, never committed.
+docs/accommodations/
+
+# Absence requests and the decisions on them. Same category: student names and
+# their reasons, never committed.
+docs/absences/
+
+# Scanned student work, scores and per-team diagnostics. Student records, never committed.
+docs/grading/
+
+# Agent skills installed locally (marimo-pair) and personal Claude Code settings
+.agents/
+.claude/
+skills-lock.json
